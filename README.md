@@ -1,7 +1,9 @@
 # AllSafe Web Solutions
 
-Static website hosted at https://allsafe-web-solutions.vercel.app/.
+Static website for the U.S. and India. Production: https://allsafe-web-solutions.vercel.app/.
 
-Run `python -m http.server 8000 --directory src` for local development. Vercel root directory: `src`; framework: Other; no build step. Keep the existing production domain and SEO settings. Use feature branches and pull requests. See AGENTS.md.
+Local preview: `python -m http.server 8000 --directory src`.
 
-Migration: original images must be restored and verified before connecting production deployment. Source recovered from the existing redesign preview; deployment toolbar removed from the homepage.
+Vercel: use the existing project, root directory `src`, framework Other, no build command. Connect the GitHub repository with production branch `main`. Review and test feature branches before merging. Do not change the production domain or SEO configuration.
+
+The redesigned website and original image assets have been recovered from Vercel and checked against the deployment file inventory. See AGENTS.md for Codex instructions.
