@@ -1,6 +1,6 @@
 /* AllSafe Web Solutions / UI UX Pro Max design guidance: editorial B2B agency, semantic tokens, responsive hierarchy, accessible interactions.
 Reference: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill */
-@import url("./site-base.css");
+@import url("/assets/site-base.css");
 :root{color-scheme:light;--paper:#f7f8fc;--surface:#fff;--surface-green:#edf1fb;--ink:#101d36;--muted:#465670;--green:#2454c5;--green-dark:#173b94;--green-deep:#101e39;--green-pale:#e5edff;--orange:#e8b563;--line:#dce3ef;--font-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--font-display:var(--font-body);font-family:var(--font-body)}
 *,*::before,*::after{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.65}
@@ -27,6 +27,8 @@ section:not(.hero){scroll-margin-top:6rem}
 .request-form textarea{min-height:120px}.request-form label{font-weight:600;color:var(--ink)}
 :where(a,button,input,textarea,select,summary):focus-visible{outline:3px solid #bd7519;outline-offset:4px}
 footer,.footer,.site-footer{background:#101e39;color:#dbe5fa}footer a,.footer a,.site-footer a{color:#e5edff}
+.footer :is(.brand-name, .brand-name > span, .footer-inner > p, .copyright) { color: #dbe5fa; }
+.footer a:hover { color: #fff; }
 @media(max-width:768px){.wrap{width:calc(100% - 2rem)}.hero,.studio-home .hero{padding:3.25rem 0}h1{font-size:clamp(2.25rem,9vw,3.4rem)}.nav-top{gap:.75rem}.request-form{padding:1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
