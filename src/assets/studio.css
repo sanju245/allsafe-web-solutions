@@ -121,3 +121,66 @@ footer,.footer,.site-footer{background:#101e39;color:#dbe5fa}footer a,.footer a,
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.launch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) minmax(13rem, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.launch-guide {
+  display: grid;
+  gap: 2rem;
+}
+
+.launch-guide h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+}
+
+.launch-guide p,
+.launch-guide ul {
+  margin-top: .75rem;
+}
+
+.launch-guide ul {
+  padding-inline-start: 1.25rem;
+}
+
+.launch-guide li + li {
+  margin-top: .5rem;
+}
+
+.launch-guide .button {
+  margin-top: 1.25rem;
+}
+
+.launch-services {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.launch-services h2 {
+  font-size: 1.15rem;
+}
+
+.launch-services ul {
+  padding: 0;
+  margin: .65rem 0 0;
+  list-style: none;
+}
+
+.launch-services .service-link {
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0;
+}
+
+@media (max-width: 48rem) {
+  .launch-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
