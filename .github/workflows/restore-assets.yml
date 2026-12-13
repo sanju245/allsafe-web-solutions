@@ -1,0 +1,32 @@
+name: Restore original public website assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/restore-assets.yml']
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Recover and verify original image bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p src/assets
+          curl --fail --silent --show-error --location --max-time 60 'https://allsafe-web-solutions.vercel.app/assets/mark.png' -o src/assets/mark.png
+          curl --fail --silent --show-error --location --max-time 60 'https://allsafe-web-solutions.vercel.app/assets/workshop.webp' -o src/assets/workshop.webp
+          printf '%s\n' '76be04b7deb6da0889f5e2e6f92f1e9216aa1eb7  src/assets/mark.png' 'ac901c8444f3e273f90ff056f22424d0b3a7fba9  src/assets/workshop.webp' | sha1sum --check
+          file src/assets/mark.png src/assets/workshop.webp
+      - name: Commit verified original images
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/assets/mark.png src/assets/workshop.webp
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Restore verified original public website images'
+          git push origin HEAD:main
