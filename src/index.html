@@ -14,10 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://allsafe-web-solutions.vercel.app/assets/workshop.webp">
   <link rel="icon" href="assets/mark.png" type="image/png">
-  
-  
-  
   <link rel="stylesheet" href="/assets/studio.css">
+  <link rel="stylesheet" href="/assets/home.css">
   <script src="assets/site.js" defer></script>
   <meta property="og:url" content="https://allsafe-web-solutions.vercel.app/">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://allsafe-web-solutions.vercel.app/#organization", "name": "AllSafe Web Solutions", "url": "https://allsafe-web-solutions.vercel.app/"}</script>
@@ -33,8 +31,9 @@
           <span class="brand-name">AllSafe <span>Web Solutions</span></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#included">Services</a>
+          <a href="/work/">Our work</a>
           <a href="#process">How it works</a>
-          <a href="#included">Website options</a>
           <a href="#questions">FAQs</a>
         </nav>
         <a class="button button-primary nav-action" href="#request">Request a free demo</a>
@@ -44,8 +43,9 @@
         </button>
       </div>
       <nav id="mobile-navigation" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <a href="#included">Services</a>
+        <a href="/work/">Our work</a>
         <a href="#process">How it works</a>
-        <a href="#included">Website options</a>
         <a href="#questions">FAQs</a>
         <a class="button button-primary" href="#request">Request a free demo</a>
       </nav>
@@ -53,25 +53,24 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-heading">
+    <section class="hero home-hero" aria-labelledby="hero-heading">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Independent web design · US &amp; India</p>
-          <h1 id="hero-heading">Small business websites.<br><em>Built to grow with you.</em></h1>
+          <h1 id="hero-heading"><span>Small business websites.</span> <em>Built to grow with you.</em></h1>
           <p class="hero-description">I build custom websites and landing pages that make it easy for customers to read a menu, check availability, or ask for a quote.</p>
           <div class="hero-actions">
-            <a class="button button-primary button-large" href="#request">Request a free demo <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#example">See a design concept</a>
+            <a class="button button-primary button-large" href="#request">Request a free demo</a>
+            <a class="button button-outline" href="#projects">See our work</a>
           </div>
-          <p class="hero-note">Work directly with Sanjay, an independent web developer serving small businesses in India and the U.S.</p>
-          <div class="offer-points" aria-label="Demo offer details">
-            <span><i aria-hidden="true">✓</i> No upfront cost</span>
-            <span><i aria-hidden="true">✓</i> 7-day free review</span>
-            <span><i aria-hidden="true">✓</i> Price agreed before you buy</span>
-          </div>
+          <ul class="home-offer" role="list" aria-label="Demo offer details">
+            <li>No upfront cost</li>
+            <li>7-day free review</li>
+            <li>Price agreed before you buy</li>
+          </ul>
         </div>
 
-        <div class="studio-showcase" id="example"><div class="studio-showcase-copy"><p class="studio-kicker">A look at what we can build</p><h2>Your next website,<br>in focus.</h2><p>A polished, mobile-friendly experience designed around the information customers need and the action you want them to take.</p><span class="studio-concept-label">Illustrative design concept</span></div><figure class="example">
+        <figure class="example home-example" id="example">
           <div class="preview-window">
             <div class="preview-chrome" aria-hidden="true">
               <span class="chrome-dots"><i></i><i></i><i></i></span>
@@ -87,42 +86,78 @@
                 <img src="assets/workshop.webp" width="1200" height="675" alt="Carpenter measuring a board in a home workshop" fetchpriority="high">
                 <div class="sample-copy">
                   <span class="sample-kicker">LOCAL HOME REPAIR</span>
-                  <h2>Small repairs.<br>Done with care.</h2>
+                  <p class="sample-title">Small repairs.<br>Done with care.</p>
                   <p>Thoughtful help for the projects that make a house feel like home.</p>
-                  <span class="sample-action">Request an estimate <b aria-hidden="true">→</b></span>
+                  <span class="sample-action">Request an estimate</span>
                 </div>
               </div>
               <div class="sample-services"><span>Repairs</span><span>Finish carpentry</span><span>Home maintenance</span></div>
             </div>
           </div>
-          <div class="example-caption"><span class="caption-mark" aria-hidden="true">N</span><span><strong>Sample concept</strong><small>For a home repair business</small></span><span class="caption-label">WEBSITE DEMO</span></div>
-          <figcaption>Illustrative design concept, not a client project.</figcaption>
-        </figure></div>
+          <figcaption><strong>Northline Home Repair</strong> · Illustrative design concept</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects" aria-labelledby="projects-heading">
+      <div class="wrap projects-layout">
+        <div class="section-intro">
+          <h2 id="projects-heading">Selected projects</h2>
+          <p>See examples of the websites and web apps we build.</p>
+          <a class="button button-outline portfolio-action" href="/work/">View all five projects</a>
+        </div>
+        <ul class="project-list" role="list">
+          <li>
+            <a class="project-link" href="https://nirajstore.netlify.app/">
+              <strong>Niraj Store</strong>
+              <span class="project-domain">nirajstore.netlify.app</span>
+              <span class="project-arrow" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="project-link" href="https://cocoaluxury.netlify.app/">
+              <strong>Cocoa Luxury</strong>
+              <span class="project-domain">cocoaluxury.netlify.app</span>
+              <span class="project-arrow" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="project-link" href="https://ccforhelp.netlify.app/">
+              <strong>CC for Help</strong>
+              <span class="project-domain">ccforhelp.netlify.app</span>
+              <span class="project-arrow" aria-hidden="true"></span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section id="included" class="section included" aria-labelledby="included-heading">
       <div class="wrap">
         <div class="section-intro">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Made for your business</p>
-          <h2 id="included-heading">Designed for your kind of business.</h2>
+          <h2 id="included-heading">Website design services</h2>
           <p>Useful pages, thoughtful details and a clear path from discovery to inquiry.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 17.5zM8 9h8M8 12h8M8 15h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
             <h3>Restaurants & cafés</h3>
-            <p>Put your menu, hours and directions in one place. Add a link to your ordering system or a form for catering inquiries.</p><a class="service-link" href="/restaurant-website-design/">Explore restaurant website design <span aria-hidden="true">→</span></a>
+            <p>Put your menu, hours and directions in one place. Add a link to your ordering system or a form for catering inquiries.</p>
+            <a class="service-link" href="/restaurant-website-design/">Explore restaurant website design</a>
           </article>
           <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7.5A2.5 2.5 0 0 1 7.5 5h9A2.5 2.5 0 0 1 19 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 16.5zM8 9l4 3 4-3m-8 6h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <h3>Small hotels & homestays</h3>
-            <p>Show rooms, photos and arrival directions, with a form for guests to ask about dates and availability.</p><a class="service-link" href="/hotel-website-design/">Explore hotel &amp; homestay websites <span aria-hidden="true">→</span></a>
+            <p>Show rooms, photos and arrival directions, with a form for guests to ask about dates and availability.</p>
+            <a class="service-link" href="/hotel-website-design/">Explore hotel &amp; homestay websites</a>
           </article>
           <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7.5A2.5 2.5 0 0 1 7.5 5h9A2.5 2.5 0 0 1 19 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 16.5zM9 5v14m6-14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
             <h3>Local service businesses</h3>
-            <p>Explain what you do and where you work. Help customers call or request a quote from their phones.</p><a class="service-link" href="/plumber-website-design/">Explore website design for plumbers <span aria-hidden="true">→</span></a><br><a class="service-link" href="/landing-page-design/">Explore landing page design <span aria-hidden="true">→</span></a>
+            <p>Explain what you do and where you work. Help customers call or request a quote from their phones.</p>
+            <a class="service-link" href="/plumber-website-design/">Explore plumber websites</a>
+          </article>
+          <article class="feature-card">
+            <h3>Landing pages</h3>
+            <p>Give one offer a clear next step for customers to call, book, or request a quote.</p>
+            <a class="service-link" href="/landing-page-design/">Explore landing page design</a>
           </article>
         </div>
         <p class="feature-note"><strong>Feedback welcome.</strong> Every demo is a starting point for a conversation. You can send feedback during the seven-day review.</p>
@@ -131,10 +166,9 @@
 
     <section id="process" class="section process" aria-labelledby="process-heading">
       <div class="wrap">
-        <div class="section-intro section-intro-centered">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Clear from the start</p>
-          <h2 id="process-heading">From your first idea to a working demo.</h2>
-          <p>Work directly with me, from your first request through any changes you’d like to discuss.</p>
+        <div class="section-intro">
+          <h2 id="process-heading">How your free demo works</h2>
+          <p>Work directly with Sanjay, an independent web developer serving small businesses in India and the U.S.</p>
         </div>
         <div class="steps">
           <article class="step-card">
@@ -156,16 +190,9 @@
       </div>
     </section>
 
-    <section class="decision-banner" aria-labelledby="decision-heading">
-      <div class="wrap decision-inner">
-        <div><p class="eyebrow eyebrow-light">YOUR BUSINESS. YOUR CALL.</p><h2 id="decision-heading">See your site before you pay.</h2></div>
-        <a class="button button-light" href="#request">Request a free demo <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
     <section id="questions" class="section questions" aria-labelledby="questions-heading">
       <div class="wrap faq-grid">
-        <div class="faq-intro"><p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Good to know</p><h2 id="questions-heading">Before you get started</h2><p>Want to ask something else? Send me a note and I’ll get back to you.</p><a class="text-link" href="mailto:sanjay200123@gmail.com?subject=Question%20about%20a%20website%20demo">Email Sanjay</a></div>
+        <div class="faq-intro"><h2 id="questions-heading">Frequently asked questions</h2><p>Want to ask something else? Send me a note and I’ll get back to you.</p><a class="text-link" href="mailto:sanjay200123@gmail.com?subject=Question%20about%20a%20website%20demo">Email Sanjay</a></div>
         <div class="faq-list">
           <details>
             <summary>Does the demo request cost anything?</summary>
@@ -248,6 +275,7 @@
       <a class="brand brand-footer" href="./" aria-label="AllSafe Web Solutions home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">AllSafe <span>Web Solutions</span></span></a>
       <p>Independent web design for small businesses.</p>
       <a class="footer-email" href="mailto:sanjay200123@gmail.com">sanjay200123@gmail.com</a>
+      <a class="footer-email" href="/work/">Our work</a>
       <span class="copyright">© <span id="year">2026</span> AllSafe Web Solutions</span>
     </div>
   </footer>
