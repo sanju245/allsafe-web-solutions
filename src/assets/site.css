@@ -1,0 +1,31 @@
+/* AllSafe Web Solutions / UI UX Pro Max design guidance: editorial B2B agency, semantic tokens, responsive hierarchy, accessible interactions.
+Reference: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill */
+@import url("./site-base.css");
+:root{color-scheme:light;--paper:#f7f8fc;--surface:#fff;--surface-green:#edf1fb;--ink:#101d36;--muted:#465670;--green:#2454c5;--green-dark:#173b94;--green-deep:#101e39;--green-pale:#e5edff;--orange:#e8b563;--line:#dce3ef;--font-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--font-display:var(--font-body);font-family:var(--font-body)}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.65}
+.wrap{width:min(100% - 3rem,76rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);font-weight:750;letter-spacing:-.045em;line-height:1.12;overflow-wrap:break-word;text-wrap:balance}
+h1{font-size:clamp(2.7rem,5.2vw,5rem);line-height:1.04}h2{font-size:clamp(1.8rem,3.6vw,3rem)}h3{letter-spacing:-.025em}
+p{line-height:1.7}img{max-width:100%;height:auto}a{overflow-wrap:anywhere}
+.masthead{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 12px #101d3608;backdrop-filter:none}
+.nav-top{min-height:4.75rem;gap:1.5rem}.brand-mark{border-radius:12px;background:#2454c5}.brand-name{font-weight:750;letter-spacing:-.025em}
+.masthead a,.masthead button,.menu-toggle{min-height:44px}.menu-toggle{min-width:44px}
+.hero,.studio-home .hero{background:radial-gradient(ellipse at 92% 0%,#263e75 0%,transparent 55%),#101e39;color:#fff;padding:clamp(3.5rem,7vw,7rem) 0;position:relative;overflow:hidden}
+.hero::before{display:none}.hero h1,.hero h2,.hero h3{color:#fff}.hero p{color:#dbe5fa}.hero .eyebrow,.hero .kicker{color:#b6cdfd}.hero img{border-radius:20px;border:1px solid #ffffff28;box-shadow:0 22px 60px #0004}
+.hero a:not([class*="button"]){color:#dbe5fa}
+.button,.button-large,.button-submit,button[type="submit"]{min-height:48px;border-radius:10px;font-weight:700;box-shadow:none;transition:background-color .18s,color .18s,border-color .18s}
+.button-primary,.button-submit,button[type="submit"]{background:var(--green);color:#fff;border-color:var(--green)}
+.button-primary:hover,.button-submit:hover,button[type="submit"]:hover{background:var(--green-dark)}
+.hero .button-primary{background:#fff;color:#173b94;border-color:#fff}.hero .button-primary:hover{background:#e5edff}.hero .button-secondary{color:#fff;border-color:#a9bce4;background:transparent}
+section:not(.hero){scroll-margin-top:6rem}
+.service-card,.feature-card,.process-card,.portfolio-card,.sample-card,.pricing-card,.industry-card,.card,.request-form{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #101d3608}
+.service-card,.feature-card,.process-card,.portfolio-card,.sample-card,.pricing-card,.industry-card{padding:clamp(1.25rem,2.3vw,2rem)}
+.service-card:hover,.feature-card:hover,.industry-card:hover{border-color:#a8bce7}
+.request-form{padding:clamp(1.25rem,3vw,2.5rem)}
+.request-form input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.request-form select,.request-form textarea{min-height:48px;border:1px solid #aab8cf;border-radius:8px;background:#fff;color:#101d36;font:inherit;max-width:100%}
+.request-form textarea{min-height:120px}.request-form label{font-weight:600;color:var(--ink)}
+:where(a,button,input,textarea,select,summary):focus-visible{outline:3px solid #bd7519;outline-offset:4px}
+footer,.footer,.site-footer{background:#101e39;color:#dbe5fa}footer a,.footer a,.site-footer a{color:#e5edff}
+@media(max-width:768px){.wrap{width:calc(100% - 2rem)}.hero,.studio-home .hero{padding:3.25rem 0}h1{font-size:clamp(2.25rem,9vw,3.4rem)}.nav-top{gap:.75rem}.request-form{padding:1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
