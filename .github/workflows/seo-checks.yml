@@ -1,0 +1,71 @@
+name: Free SEO checks
+on:
+  pull_request:
+    paths: ['src/**', 'scripts/check_seo.py', '.github/workflows/seo-checks.yml']
+  push:
+    branches: [main, 'seo/free-technical-checks']
+    paths: ['src/**', 'scripts/check_seo.py', '.github/workflows/seo-checks.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: seo-checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-audit:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_seo.py
+  lighthouse:
+    if: ${{ !github.event.repository.private }}
+    needs: source-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned open-source Lighthouse CI
+        run: npm install --global @lhci/cli@0.15.1
+      - name: Run local browser audits and print evidence
+        env:
+          DEVICE: ${{ matrix.device }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory src >/tmp/allsafe-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          args=()
+          for route in / /landing-page-design/ /restaurant-website-design/ /hotel-website-design/ /plumber-website-design/ /website-redesign/ /website-launch-checklist/ /work/; do
+            args+=("--url=http://127.0.0.1:4173$route")
+          done
+          if [[ "$DEVICE" == desktop ]]; then args+=("--settings.preset=desktop"); fi
+          lhci collect "${args[@]}" --numberOfRuns=1
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          reports=[]
+          for f in sorted(Path('.lighthouseci').glob('lhr-*.json')):
+              r=json.loads(f.read_text())
+              audits=r.get('audits', {})
+              reports.append({'url':r.get('finalDisplayedUrl',r.get('finalUrl')), 'scores':{k:round(v['score']*100) if v.get('score') is not None else None for k,v in r.get('categories',{}).items()}, 'lab_metrics':{k:audits.get(k,{}).get('numericValue') for k in ('largest-contentful-paint','cumulative-layout-shift','total-blocking-time','speed-index')}})
+          print(json.dumps(reports,indent=2))
+          assert len(reports)==8, 'Expected 8 reports'
+          assert all(r['scores'].get('seo',0)>=90 for r in reports), 'SEO score below 90'
+          PY
