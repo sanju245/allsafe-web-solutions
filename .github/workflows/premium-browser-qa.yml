@@ -1,0 +1,45 @@
+name: Premium motion browser QA
+on:
+  pull_request:
+    branches: [main]
+    paths: ['src/**','scripts/premium_browser_qa.py','.github/workflows/premium-browser-qa.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: ${{ !github.event.repository.private && github.head_ref == 'feature/premium-ui-motion' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 -m pip install playwright==1.56.0
+      - run: python3 -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Run local baseline and candidate with network-blocked mock QA
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/premium-baseline" e3211f95ec9ef2c5197d9af5abd598ba35c1b883
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory src >/tmp/premium-candidate.log 2>&1 &
+          candidate=$!
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory "$RUNNER_TEMP/premium-baseline/src" >/tmp/premium-baseline.log 2>&1 &
+          baseline=$!
+          trap 'kill "$candidate" "$baseline" || true' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null && curl -fsS http://127.0.0.1:4174/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 scripts/premium_browser_qa.py --browser "$BROWSER"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: premium-qa-${{ matrix.browser }}
+          path: qa-evidence/
+          retention-days: 7
