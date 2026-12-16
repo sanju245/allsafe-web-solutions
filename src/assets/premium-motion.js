@@ -9,7 +9,7 @@
   const assets = '/assets/vendor/';
   const loads = new Map();
   let effect = null, timeout = 0, generation = 0, loading = false;
-  let gsap = null, observer = null, started = false, active = true;
+  let gsap = null, observer = null, started = false, active = true, motionGeneration = 0;
   const animations = new Set();
   const seen = new WeakSet();
   const motionAllowed = () => active && !document.hidden && !reduced.matches && !connection?.saveData;
@@ -42,6 +42,7 @@
     animations.add(tween);
   }
   function clearMotion() {
+    motionGeneration++;
     observer?.disconnect(); observer = null;
     for (const animation of animations) { animation.progress(1); animation.kill(); }
     animations.clear(); started = false;
@@ -49,8 +50,10 @@
   async function initMotion() {
     if (started || !motionAllowed()) return;
     started = true;
+    const token = ++motionGeneration;
     try {
       await load('gsap-3.13.0.min.js', () => !!window.gsap);
+      if (token !== motionGeneration) return;
       if (!motionAllowed() || !started) { started = false; return; }
       gsap = window.gsap;
       if ('IntersectionObserver' in window) {
@@ -65,11 +68,19 @@
         document.querySelectorAll('.feature-card,.step-card,.project-list li,.request-form').forEach(el => observer.observe(el));
       }
       if (window.scrollY < 80) animate([...document.querySelectorAll('.home-example,.hero-actions')], 5);
-    } catch { started = false; }
+    } catch { if (token === motionGeneration) started = false; }
   }
   function stopField() {
     generation++; clearTimeout(timeout); loading = false;
-    if (effect) { try { effect.destroy(); } catch { /* static fallback */ } effect = null; }
+    if (effect) {
+      const renderer = effect.renderer;
+      try { effect.destroy(); } catch { /* static fallback */ }
+      finally {
+        try { renderer?.dispose(); } catch { /* driver failure */ }
+        try { renderer?.forceContextLoss(); } catch { /* driver failure */ }
+        effect = null;
+      }
+    }
     field?.querySelectorAll('canvas').forEach(canvas => canvas.remove());
     if (toggle) { toggle.disabled = false; toggle.textContent = 'Play background motion'; toggle.setAttribute('aria-pressed','false'); toggle.hidden = !heavyAllowed(); }
   }

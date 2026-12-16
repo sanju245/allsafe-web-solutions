@@ -93,6 +93,8 @@ with sync_playwright() as p:
                 pg.goto(args.candidate+route)
                 assert_true(pg.locator("h1").is_visible(),f"JS-disabled H1 {route}")
                 assert_true(pg.locator("main").is_visible(),f"JS-disabled main {route}")
+                if route in ("/","/work/"):
+                    assert_true(pg.locator("#mobile-navigation").is_visible(),"No-JS mobile navigation unavailable")
         finally: c.close()
     record("all pages visible without JavaScript",no_js)
     def optional_motion():
