@@ -1,0 +1,52 @@
+/* Premium motion: progressive enhancement, original AllSafe design. */
+:root{--premium-navy:#101e39;--premium-blue:#2454c5;--premium-border:#dbe3f1;--premium-shadow:0 14px 38px #142c5610}
+.masthead{background:#fff;border-color:var(--premium-border)}
+.desktop-nav a{position:relative}
+.desktop-nav a::after{content:"";position:absolute;inset:auto 0 5px;height:2px;background:var(--premium-blue);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+.desktop-nav a:is(:hover,:focus-visible,[aria-current="page"])::after{transform:scaleX(1)}
+.button{border-radius:12px}
+.button svg,.service-link svg,.email-direct svg{width:1em;height:1em;flex:none;vertical-align:-.12em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.studio-home .home-hero{isolation:isolate;background:radial-gradient(ellipse at 86% 24%,#dce8ff 0,transparent 56%),linear-gradient(145deg,#fff 20%,#f4f7fd);padding-block:clamp(3.25rem,7vw,7rem)}
+.home-hero .hero-grid{z-index:1}
+.home-hero .hero-description{max-width:46ch}
+.home-hero h1{letter-spacing:-.055em}
+.home-hero .home-example{border-radius:20px;padding:.75rem;box-shadow:0 24px 64px #101e3926;border-color:#cbd7ea}
+.home-example .preview-window{border-radius:12px;overflow:hidden}
+.motion-field{position:absolute;inset:0 0 0 44%;z-index:0;pointer-events:none;overflow:hidden;opacity:.44;contain:layout paint}
+.motion-field canvas{pointer-events:none!important}
+.home-example figcaption{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem}
+.motion-toggle{font:inherit;font-size:.75rem;font-weight:700;color:#173b94;background:#f1f5ff;border:1px solid #b7c8e7;border-radius:8px;padding:.35rem .55rem;min-height:44px;white-space:normal}
+.motion-toggle[disabled]{opacity:.75;cursor:wait}
+.motion-toggle[hidden]{display:none!important}
+.studio-home .included{background:#fff}
+.studio-home .section:not(.request){padding-block:clamp(3rem,6vw,6rem)}
+.studio-home .feature-card,.studio-home .step-card{border-radius:18px;box-shadow:var(--premium-shadow);border-color:var(--premium-border)}
+.studio-home .feature-card h3{font-size:clamp(1.15rem,1.5vw,1.35rem)}
+.studio-home .step-number{color:#173b94;background:#eaf0ff;border-color:#c7d5f4}
+.studio-home .process{background:linear-gradient(180deg,#f0f4ff,#f9fbff)}
+.studio-home .questions{background:#fff}
+.faq-list details{border-color:var(--premium-border)}
+.faq-list summary::after{border-color:#d6e0f3;color:#173b94}
+.faq-list details[open] summary{color:#173b94}
+.studio-home .request{background:radial-gradient(ellipse at 18% 5%,#263f76,transparent 65%),var(--premium-navy)}
+.request-form{box-shadow:0 22px 55px #081a4030}
+.request-form:focus-within{border-color:#91a9e1}
+.request-form button[disabled]{cursor:wait}
+.project-list{background:transparent;border:0;display:grid;gap:.8rem}
+.project-list li{background:#fff;border:1px solid var(--premium-border)!important;border-radius:14px;overflow:hidden;box-shadow:0 5px 20px #142c5609}
+.project-link{padding:1.1rem;min-height:88px;row-gap:.2rem}
+.project-category,.project-description,.project-visit{grid-column:1;color:var(--muted);font-size:.85rem;line-height:1.5}
+.project-category{color:#173b94;font-weight:700}
+.project-visit{color:#173b94;font-weight:700;margin-top:.3rem}
+.project-arrow{grid-row:1 / span 5;transition:transform .18s ease}
+.project-link:focus-visible{outline-offset:-4px}
+.studio-home #request:target .request-form{outline:2px solid #a9bfff;outline-offset:4px}
+.footer a{text-underline-offset:.25em}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.feature-card,.step-card,.project-list li{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.feature-card:hover,.step-card:hover,.project-list li:hover{transform:translateY(-3px);border-color:#a6bce7!important;box-shadow:0 15px 35px #142c5614}
+.project-link:hover .project-arrow{transform:translate(2px,-2px)}
+}
+@media(max-width:54rem){.motion-field,.motion-toggle{display:none!important}.home-example figcaption{min-height:0}}
+@media(max-width:43rem){.project-link{padding:.9rem}.studio-home .home-hero{padding-block:3rem}.home-hero h1{font-size:clamp(2.25rem,9vw,3.1rem)}}
+@media(prefers-reduced-motion:reduce){.motion-field,.motion-toggle{display:none!important}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}.feature-card:hover,.step-card:hover,.project-list li:hover,.button:hover,.project-link:hover .project-arrow{transform:none!important}}
