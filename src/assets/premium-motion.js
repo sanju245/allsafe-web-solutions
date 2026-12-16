@@ -79,7 +79,7 @@
     const token = ++generation; loading = true;
     toggle.disabled = true; toggle.textContent = 'Loading motion…';
     try {
-      await load('three-r134.min.js', () => !!window.THREE);
+      await load('three-r137.min.js', () => !!window.THREE);
       if (token !== generation || !heavyAllowed()) return;
       await load('vanta-net-0.5.24.min.js', () => !!window.VANTA?.NET);
       if (token !== generation || !heavyAllowed()) return;
