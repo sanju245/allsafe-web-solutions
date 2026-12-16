@@ -1,0 +1,3 @@
+# Progress — 2026-12-16
+
+Added proposed private PostgreSQL reservation and suppression migration and rollback-only smoke test. Uses a shared transaction lock, unique email and business key, and ten reservations per New York calendar day. New York timezone selected as an explicit US campaign convention. No database migration executed; no SQL test executed. Existing CLI is not connected to the gate, and privileged direct writes could bypass it. Before outreach, provision least-privilege worker access, restrict direct writes, integrate reservation and suppression recheck with Gmail drafts, and run concurrent-worker and rollover tests. Outreach remains blocked. Dropbox search returned no matching handover; upload and verified links outstanding. No production changes.
