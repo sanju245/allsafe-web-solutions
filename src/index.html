@@ -20,6 +20,8 @@
   <meta property="og:url" content="https://allsafe-web-solutions.vercel.app/">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://allsafe-web-solutions.vercel.app/#organization", "name": "AllSafe Web Solutions", "url": "https://allsafe-web-solutions.vercel.app/"}</script>
   <meta name="google-site-verification" content="620b2AH584A-iArzdWVcMRkCUsJFDKEl2kzfEoGyUAI" />
+  <link rel="stylesheet" href="/assets/premium.css">
+  <script src="/assets/premium-motion.js" defer></script>
 </head>
 <body class="studio-home">
   <a class="skip" href="#main">Skip to content</a>
@@ -54,11 +56,12 @@
 
   <main id="main">
     <section class="hero home-hero" aria-labelledby="hero-heading">
+      <div class="motion-field" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Independent web design · US &amp; India</p>
           <h1 id="hero-heading"><span>Small business websites.</span> <em>Built to grow with you.</em></h1>
-          <p class="hero-description">I build custom websites and landing pages that make it easy for customers to read a menu, check availability, or ask for a quote.</p>
+          <p class="hero-description">I build custom websites and landing pages that make it easy for customers to read a menu, check availability, or ask for a quote. Try your custom demo free for seven days and pay only if you choose to continue under agreed terms.</p>
           <div class="hero-actions">
             <a class="button button-primary button-large" href="#request">Request a free demo</a>
             <a class="button button-outline" href="#projects">See our work</a>
@@ -94,7 +97,7 @@
               <div class="sample-services"><span>Repairs</span><span>Finish carpentry</span><span>Home maintenance</span></div>
             </div>
           </div>
-          <figcaption><strong>Northline Home Repair</strong> · Illustrative design concept</figcaption>
+          <figcaption><span><strong>Northline Home Repair</strong> · Illustrative design concept</span><button class="motion-toggle" type="button" aria-pressed="false" hidden>Play background motion</button></figcaption>
         </figure>
       </div>
     </section>
@@ -109,22 +112,31 @@
         <ul class="project-list" role="list">
           <li>
             <a class="project-link" href="https://nirajstore.netlify.app/">
+              <span class="project-category">Local print shop</span>
               <strong>Niraj Store</strong>
               <span class="project-domain">nirajstore.netlify.app</span>
+              <span class="project-description">Printing inquiries via WhatsApp and a document-to-PDF scanner.</span>
+              <span class="project-visit">Visit website</span>
               <span class="project-arrow" aria-hidden="true"></span>
             </a>
           </li>
           <li>
             <a class="project-link" href="https://cocoaluxury.netlify.app/">
+              <span class="project-category">Online storefront</span>
               <strong>Cocoa Luxury</strong>
               <span class="project-domain">cocoaluxury.netlify.app</span>
+              <span class="project-description">Clothing and watches, with order support and tracking.</span>
+              <span class="project-visit">Visit website</span>
               <span class="project-arrow" aria-hidden="true"></span>
             </a>
           </li>
           <li>
             <a class="project-link" href="https://ccforhelp.netlify.app/">
+              <span class="project-category">Operations web app</span>
               <strong>CC for Help</strong>
               <span class="project-domain">ccforhelp.netlify.app</span>
+              <span class="project-description">A console for hospital and state lookup tools and team chat.</span>
+              <span class="project-visit">Visit website</span>
               <span class="project-arrow" aria-hidden="true"></span>
             </a>
           </li>
@@ -231,7 +243,7 @@
           <h2 id="request-heading">Request your free website demo.</h2>
           <p>Tell me a little about what you do and what you’d like on the page. I’ll review your request and follow up by email.</p>
           <div class="request-promise"><span class="promise-icon" aria-hidden="true">✓</span><p><strong>Free to request.</strong><br>No payment details needed to ask for your demo.</p></div>
-          <a class="email-direct" href="mailto:sanjay200123@gmail.com?subject=AllSafe%20free%20website%20demo">Prefer email? <span>Write to Sanjay <b aria-hidden="true">→</b></span></a>
+          <a class="email-direct" href="mailto:sanjay200123@gmail.com?subject=AllSafe%20free%20website%20demo">Prefer email? <span>Write to Sanjay <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
         </div>
         <form class="request-form" action="https://formsubmit.co/sanjay200123@gmail.com" method="post">
           <div class="form-heading"><span>DEMO REQUEST</span><p>Tell me what you want your website to do.</p></div>
@@ -264,7 +276,7 @@
             <label for="message">What would you like on your website? <span aria-hidden="true">*</span></label>
             <textarea id="message" name="Website description" rows="4" required maxlength="1500" placeholder="Tell me about the pages, photos, contact options, or features you have in mind."></textarea>
           </div>
-          <button class="button button-submit" type="submit">Send my demo request <span aria-hidden="true">→</span></button>
+          <button class="button button-submit" type="submit">Send my demo request <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
           <p class="form-hint">Sanjay uses these details to reply about your demo.</p>
           <p class="form-status" role="status" aria-atomic="true"></p>
         </form>
