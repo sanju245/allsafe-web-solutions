@@ -20,13 +20,17 @@ returns boolean language plpgsql security invoker set search_path = pg_catalog a
 declare
  e text := lower(btrim(p_email));
  k text := lower(btrim(p_business_key));
- d date := (clock_timestamp() at time zone 'America/New_York')::date;
+ d date;
 begin
  if e is null or e !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' or k is null or k = '' then
    raise exception 'Invalid prospect';
  end if;
  -- One transaction-wide lock across all workers and days.
  perform pg_advisory_xact_lock(718293, 10);
+ d := (clock_timestamp() at time zone 'America/New_York')::date;
+ if current_setting('transaction_isolation') <> 'read committed' then
+   raise exception 'Reservation requires read committed isolation';
+ end if;
  if exists(select 1 from sales_private.suppression where email=e) then return false; end if;
  if (select count(*) from sales_private.reservations where outreach_day=d)>=10 then return false; end if;
  insert into sales_private.reservations(email,business_key,outreach_day) values(e,k,d) on conflict do nothing;
