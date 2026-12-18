@@ -1,3 +1,7 @@
 # Progress — 2026-12-16
 
 Added proposed private PostgreSQL reservation and suppression migration and rollback-only smoke test. Uses a shared transaction lock, unique email and business key, and ten reservations per New York calendar day. New York timezone selected as an explicit US campaign convention. No database migration executed; no SQL test executed. Existing CLI is not connected to the gate, and privileged direct writes could bypass it. Before outreach, provision least-privilege worker access, restrict direct writes, integrate reservation and suppression recheck with Gmail drafts, and run concurrent-worker and rollover tests. Outreach remains blocked. Dropbox search returned no matching handover; upload and verified links outstanding. No production changes.
+
+
+## 2026-12-18
+Added PR-only isolated QA workflow at 3a214265bc18b939d1ac49112005e87ca468d438. Repository is public; standard Ubuntu 24.04 runner includes Node and PostgreSQL 16 (https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md). Read-only token, five-minute timeout, no production secrets or deployment. Workflow source retrieved after commit; no workflow runs returned yet, so no execution pass claimed. Next: inspect CI jobs, fix failures, add CLI and browser checks, harden worker permissions and integrate durable gate. Dropbox search returned no matching handover; upload requires eligible attachment and exact destination. Outreach remains disabled pending QA and verified postal address.
