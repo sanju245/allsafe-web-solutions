@@ -1,0 +1,24 @@
+name: Sales engine isolated QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'sales-engine/**'
+      - '.github/workflows/sales-engine-qa.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.event.pull_request.head.ref == 'feature/ai-sales-engine' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Node core checks
+        run: node sales-engine/core.test.mjs
+      - name: Start disposable runner database
+        run: sudo systemctl start postgresql.service
+      - name: SQL smoke and concurrent quota checks
+        run: sudo -u postgres bash sales-engine/db/test-disposable.sh
