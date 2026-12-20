@@ -4,6 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {batch,render,draft} from './core.mjs';
 const [mode,input,output]=process.argv.slice(2);
 if(!['generate','draft'].includes(mode)||!input||!output)throw Error('Usage: node cli.mjs generate|draft input.json NEW-output-directory');
+if(mode==='draft')throw Error('Draft preparation disabled until durable reservation, suppression and preview verification are integrated');
 const job=JSON.parse(await readFile(input,'utf8'));
 const prospects=batch(job.prospects,job.suppressedEmails??[]);
 if(mode==='draft'&&(!Array.isArray(job.approvals)||job.approvals.length!==prospects.length))throw Error('One approval per prospect required');
