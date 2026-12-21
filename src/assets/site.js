@@ -9,6 +9,12 @@ function closeMobileMenu(restoreFocus = false) {
 }
 
 if (menuButton && mobileMenu) {
+  // Keep this breakpoint in sync with the navigation styles in site-base.css.
+  const mobileViewport = window.matchMedia('(max-width: 54rem)');
+  mobileViewport.addEventListener('change', ({ matches }) => {
+    if (!matches) closeMobileMenu();
+  });
+
   menuButton.addEventListener('click', () => {
     const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
     menuButton.setAttribute('aria-expanded', String(!isOpen));
