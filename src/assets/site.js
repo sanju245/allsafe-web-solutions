@@ -58,6 +58,7 @@ if (form && status && submitButton && description) {
       return;
     }
     if (!values['Current website']) delete values['Current website'];
+    if (!values['Mobile number']) delete values['Mobile number'];
     values._subject = 'AllSafe demo request: ' + values['Business name'];
 
     submitButton.disabled = true;
