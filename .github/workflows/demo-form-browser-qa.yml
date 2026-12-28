@@ -1,0 +1,95 @@
+name: Demo form browser regression
+on:
+  pull_request:
+    paths: ['src/index.html', 'src/assets/site.js', '.github/workflows/demo-form-browser-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo-form:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install browser test driver
+        run: npm install --prefix /tmp/allsafe-browser-qa --no-audit --no-fund playwright@1.62.1
+      - name: Test demo with fictional values and blocked external network
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory src >/tmp/allsafe-form-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          git hash-object src/index.html src/assets/site.js
+          export NODE_PATH=/tmp/allsafe-browser-qa/node_modules
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, headless: true });
+            try {
+              const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+              const requests = [];
+              let fail = false;
+              await ctx.route('**/*', async route => {
+                const req = route.request(), url = new URL(req.url());
+                if (url.origin === 'http://127.0.0.1:4173') return route.continue();
+                if (url.origin === 'https://formsubmit.co' && url.pathname.startsWith('/ajax/') && req.method() === 'POST') {
+                  requests.push(JSON.parse(req.postData()));
+                  return route.fulfill({ status: fail ? 500 : 200, contentType:'application/json', body: JSON.stringify({success: !fail}), headers: {'access-control-allow-origin':'*'} });
+                }
+                return route.abort();
+              });
+              const page = await ctx.newPage();
+              await page.goto('http://127.0.0.1:4173/');
+              const phone = page.locator('#mobile');
+              const form = page.locator('.request-form');
+              const button = form.locator('button[type=submit]');
+              const status = form.locator('.form-status');
+              const fill = async (value='') => {
+                await page.locator('#business').fill('Example Test Bakery');
+                await page.locator('#services').fill('Fictional services');
+                await page.locator('#reply').fill('test@example.invalid');
+                await page.locator('#message').fill('Synthetic QA request only');
+                await phone.fill(value);
+              };
+              const check = (name, condition) => { assert.ok(condition, name); console.log('PASS', name); };
+              const submit = async state => {
+                await button.click();
+                await page.waitForFunction(s => document.querySelector('.form-status').dataset.state === s, state);
+              };
+              check('Phone is optional', await phone.evaluate(el => !el.required));
+              await fill();
+              check('Blank phone native form validity', await form.evaluate(el => el.checkValidity()));
+              await submit('success');
+              check('Mocked success and omitted phone', requests.length === 1 && !('Mobile number' in requests[0]) && await button.isEnabled());
+              for (const number of ['+91 98765 43210', '+1 (202) 555-0142']) {
+                const before = requests.length;
+                await fill(number);
+                check('Native valid phone ' + number, await phone.evaluate(el => el.checkValidity()));
+                await submit('success');
+                check('Phone retained ' + number, requests.length === before + 1 && requests.at(-1)['Mobile number'] === number);
+              }
+              await fill('abcdef');
+              const before = requests.length;
+              check('Malformed phone fails native validation', !(await phone.evaluate(el => el.checkValidity())));
+              await button.click();
+              check('Malformed phone produces no mocked request', requests.length === before);
+              await fill();
+              fail = true;
+              await submit('error');
+              check('Failure retains required inputs and re-enables button', await button.isEnabled() && await page.locator('#business').inputValue() === 'Example Test Bakery' && await page.locator('#services').inputValue() === 'Fictional services' && await page.locator('#reply').inputValue() === 'test@example.invalid' && await page.locator('#message').inputValue() === 'Synthetic QA request only');
+              check('Failure request also omits blank phone',requests.length === before + 1 && !('Mobile number' in requests.at(-1)));
+              console.log('All checks passed; all external browser requests intercepted or blocked.');
+            } finally { await browser.close(); }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          JS
