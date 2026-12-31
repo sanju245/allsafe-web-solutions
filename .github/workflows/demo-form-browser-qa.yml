@@ -40,11 +40,17 @@ jobs:
               const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
               const requests = [];
               let fail = false;
+              let pendingResponse = null;
+              let gateNextResponse = false;
               await ctx.route('**/*', async route => {
                 const req = route.request(), url = new URL(req.url());
                 if (url.origin === 'http://127.0.0.1:4173') return route.continue();
                 if (url.origin === 'https://formsubmit.co' && url.pathname.startsWith('/ajax/') && req.method() === 'POST') {
                   requests.push(JSON.parse(req.postData()));
+                  if (gateNextResponse) {
+                    gateNextResponse = false;
+                    await new Promise(resolve => { pendingResponse = resolve; });
+                  }
                   return route.fulfill({ status: fail ? 500 : 200, contentType:'application/json', body: JSON.stringify({success: !fail}), headers: {'access-control-allow-origin':'*'} });
                 }
                 return route.abort();
@@ -63,6 +69,10 @@ jobs:
                 await phone.fill(value);
               };
               const check = (name, condition) => { assert.ok(condition, name); console.log('PASS', name); };
+              const waitForPendingResponse = async () => {
+                for (let i = 0; i < 250 && !pendingResponse; i++) await new Promise(resolve => setTimeout(resolve, 20));
+                assert.ok(pendingResponse, 'Intercepted request did not arrive');
+              };
               const submit = async state => {
                 await button.click();
                 await page.waitForFunction(s => document.querySelector('.form-status').dataset.state === s, state);
@@ -89,6 +99,34 @@ jobs:
               await submit('error');
               check('Failure retains required inputs and re-enables button', await button.isEnabled() && await page.locator('#business').inputValue() === 'Example Test Bakery' && await page.locator('#services').inputValue() === 'Fictional services' && await page.locator('#reply').inputValue() === 'test@example.invalid' && await page.locator('#message').inputValue() === 'Synthetic QA request only');
               check('Failure request also omits blank phone',requests.length === before + 1 && !('Mobile number' in requests.at(-1)));
+              fail = false;
+              await fill();
+              await submit('success');
+              check('Unchanged submission clears fields', await page.locator('#message').inputValue() === '' && await phone.inputValue() === '');
+              await fill();
+              const delayedBefore = requests.length;
+              gateNextResponse = true;
+              await button.click();
+              await waitForPendingResponse();
+              check('Button disabled while request is pending', await button.isDisabled());
+              await page.locator('#message').fill('Revised scope during a slow request');
+              await phone.fill('+91 98765 43210');
+              pendingResponse(); pendingResponse = null;
+              await page.waitForFunction(() => document.querySelector('.form-status').dataset.state === 'success');
+              check('Sent original snapshot only', requests.length === delayedBefore + 1 && requests.at(-1)['Website description'] === 'Synthetic QA request only' && !('Mobile number' in requests.at(-1)));
+              check('Delayed success preserves newer fields', await page.locator('#message').inputValue() === 'Revised scope during a slow request' && await phone.inputValue() === '+91 98765 43210' && await button.isEnabled());
+              check('Clear notice that edits have not been sent', (await status.textContent()).includes('have not been sent'));
+              await submit('success');
+              check('Explicit resubmission sends newer fields and resets', requests.length === delayedBefore + 2 && requests.at(-1)['Website description'] === 'Revised scope during a slow request' && requests.at(-1)['Mobile number'] === '+91 98765 43210' && await page.locator('#message').inputValue() === '');
+              await fill();
+              fail = true;
+              gateNextResponse = true;
+              await button.click();
+              await waitForPendingResponse();
+              await page.locator('#message').fill('Keep this change on failure');
+              pendingResponse(); pendingResponse = null;
+              await page.waitForFunction(() => document.querySelector('.form-status').dataset.state === 'error');
+              check('Delayed failure retains edits', await page.locator('#message').inputValue() === 'Keep this change on failure' && await button.isEnabled());
               console.log('All checks passed; all external browser requests intercepted or blocked.');
             } finally { await browser.close(); }
           })().catch(error => { console.error(error); process.exitCode = 1; });

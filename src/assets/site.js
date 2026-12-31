@@ -51,6 +51,7 @@ if (form && status && submitButton && description) {
     if (submitButton.disabled) return;
 
     const fields = new FormData(form);
+    const submittedSnapshot = new URLSearchParams(fields).toString();
     const values = Object.fromEntries(Array.from(fields, ([name, value]) => [name, value.trim()]));
     if (!values['Website description']) {
       description.setCustomValidity('Please describe what you’d like on your website.');
@@ -78,8 +79,14 @@ if (form && status && submitButton && description) {
         throw new Error('Form receipt was not confirmed.');
       }
 
-      form.reset();
-      showStatus('Request sent. I’ll review your details and follow up by email.', 'success');
+      // A visitor may have updated fields while the request was in flight.
+      // Only reset when the current values still match the submitted snapshot.
+      if (new URLSearchParams(new FormData(form)).toString() === submittedSnapshot) {
+        form.reset();
+        showStatus('Request sent. I’ll review your details and follow up by email.', 'success');
+      } else {
+        showStatus('Your original request was sent. Your newer edits are still here and have not been sent.', 'success');
+      }
     } catch {
       showStatus('I couldn’t confirm your request was sent. Please try again or email Sanjay directly.', 'error');
     } finally {
